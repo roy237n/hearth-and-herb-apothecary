@@ -11,7 +11,7 @@
 
 - Preserve existing product/order records; separate administrator-approved catalogue visibility from legacy pharmacy inventory so unrelated items are not republished.
 - Use three public content routes with shared storefront components; keep administration under the managed authenticated layout.
-- Visitor messaging uses server-validated random conversation capabilities stored only as hashes; private tables expose ordinary administrative reads/writes through role-scoped RLS.
+- Use the single Tawk.to embed in the root for live support and route chat buttons through the browser-safe Tawk helper; keep contact enquiries in the administrative inbox and preserve legacy chat records without mounting the retired chat UI.
 - Public page data is loaded through server publishable-client reads and route query loaders; SEO derives from editable settings and a validated production origin.
 - Keep homepage supplier benefits and concise supporting content in a dedicated browser-safe component; centralize homepage photo references in a browser-safe module, using absolute hosted CDN pointer URLs for uploads and bundled imports for generated enhancements so external hosts can display them; homepage photos do not create catalogue records.
 - Keep the searchable documentation library on Shop; derive entries only from approved products with safe linked documents, and match batch searches against administrator-supplied specifications to avoid fabricated certificate data.

@@ -1,5 +1,11 @@
 # Premium peptide store update
 
+## Current support replacement
+- [x] Remove the built-in visitor chat and admin chat controls, preserving historical records and contact enquiries.
+- [x] Connect the existing contact chat button to the single Tawk.to embed.
+- [x] Verify old launcher removal on phone/desktop, one Tawk embed and passing chat-opening tests; build OK.
+- [ ] Verify the live Tawk window: Tawk.to rejects automated browser requests with HTTP 403; check in a normal browser after publishing.
+
 ## Current homepage credibility update
 - [x] Shorten educational copy by at least half and bring factual trust information into the first screen.
 - [x] Add the four requested researcher benefit cards using existing sections; preserve design, photos and China–UK location.

@@ -5,7 +5,6 @@ import { Clock, MapPin, Moon, Phone, Search, ShoppingCart, Sun, User, ChevronDow
 import { storefrontQuery, overview } from "@/lib/storefront";
 import { useCart } from "@/lib/store";
 import { Button } from "@/components/ui/button";
-import { LiveChat } from "@/components/LiveChat";
 
 export function SiteHeader() {
   const { data } = useQuery(storefrontQuery);
@@ -120,7 +119,6 @@ export function SiteFooter() {
         </div>
         <p className="py-4 text-center text-xs opacity-60">© {new Date().getFullYear()} {s?.pharmacy_name}. All rights reserved.</p>
       </footer>
-      <LiveChat />
     </>
   );
 }

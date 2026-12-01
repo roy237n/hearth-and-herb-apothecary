@@ -5,7 +5,7 @@ import {useEffect,useState} from 'react';
 import {SiteHeader,SiteFooter} from '@/components/SiteHeader';
 import {FAQ} from '@/components/StoreExtras';
 import {Button} from '@/components/ui/button';
-import {openLiveChat} from '@/components/LiveChat';
+import {openTawkChat as openLiveChat} from '@/lib/tawk';
 import {storefrontQuery,pageHead,servicesOverview} from '@/lib/storefront';
 import {CertificatesSection} from '@/components/Certificates';
 import {submitEnquiry} from '@/lib/messaging.functions';
