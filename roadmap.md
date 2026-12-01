@@ -1,5 +1,10 @@
 # Premium peptide store update
 
+## Current widget and build fix
+- [x] Point the Tawk.to embed at property 6b0e5fc64d22093cfbe18ddc / widget "default" with the owner's exact snippet.
+- [x] Remove the forced `entities` build override that made the email renderer's parser fail to bundle.
+- [ ] Confirm the widget opens in a normal browser after publishing (automated browser is blocked by Tawk with 403).
+
 ## Current support replacement
 - [x] Remove the built-in visitor chat and admin chat controls, preserving historical records and contact enquiries.
 - [x] Connect the existing contact chat button to the single Tawk.to embed.
