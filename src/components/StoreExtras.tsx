@@ -10,7 +10,7 @@ export function FAQ() {return <section className="mx-auto max-w-5xl px-4 py-10">
  ['How do I contact customer support?','Use WhatsApp, the enquiry form or customer chat. Include the product name, quantity and batch reference. Return to the same browser to view chat replies; clearing browser storage removes access.'],
  ['Do you support international enquiries?','Yes. We are based in China and the UK. Send your destination country to confirm product eligibility, available shipping options, charges and delivery estimates before proceeding.'],
  ['What should I confirm before ordering?','Confirm availability, specifications, supporting documents and destination requirements with our team. Follow product-specific storage instructions and any supplied safety data sheet.'],
- ['Do you provide medical or dosing advice?','No. Research-use-only products are not for human or veterinary administration. Confirm intended use and legal eligibility for each product; this site does not provide medical or dosing advice.']
+ ['Do you provide medical or dosing advice?','No. Confirm intended use and legal eligibility for each product; this site does not provide medical or dosing advice.']
  ].map(([q,a])=><details className="py-4" key={q}><summary className="cursor-pointer font-semibold">{q}</summary><p className="mt-3 text-sm leading-relaxed text-muted-foreground">{a}</p></details>)}</div></section>;}
 export function ProductGrid({products,currency}:{products:Product[];currency:string}) {
   const [selected,setSelected]=useState<Product|null>(null);
