@@ -6,11 +6,10 @@ import analysis from '@/assets/full-laboratory-analysis.jpg.asset.json';
 import vial from '@/assets/full-laboratory-vial.jpg.asset.json';
 import packaging from '@/assets/full-white-peptide-packaging.jpg.asset.json';
 
-// Absolute asset URLs keep uploaded photos reachable on external hosts too.
-const hostedAsset = (url: string) => `https://hearth-and-herb-apothecary.lovable.app${url}`;
+// Asset paths resolve on whichever Lovable host serves the site.
 export const homepageImages = {
   team, sample, pipette, workbench,
-  analysis: hostedAsset(analysis.url),
-  vial: hostedAsset(vial.url),
-  packaging: hostedAsset(packaging.url),
+  analysis: analysis.url,
+  vial: vial.url,
+  packaging: packaging.url,
 };
