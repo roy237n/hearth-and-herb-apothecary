@@ -9,7 +9,7 @@ import { AdminInbox } from "@/components/AdminInbox";
 import { Button } from "@/components/ui/button";
 import { safeHttps } from "@/lib/messaging-schema";
 import { canonicalOrigin } from "@/lib/storefront";
-import { enhanceProductImage } from "@/lib/images.functions";
+import { enhanceProductImage, generateBrandedProductImage } from "@/lib/images.functions";
 import { certificatesQuery, formatCertDates, type Certificate } from "@/lib/certificates";
 
 export const Route = createFileRoute("/_authenticated/admin")({
@@ -141,6 +141,22 @@ function ProductForm({ product, onClose }: { product: Product | null; onClose: (
   const [file, setFile] = useState<File | null>(null);
   const [hq, setHq] = useState(false);
   const [busy, setBusy] = useState<string | null>(null);
+  const generate = useServerFn(generateBrandedProductImage);
+  const [genFormat, setGenFormat] = useState<"vial" | "pack">("vial");
+  const [genStrength, setGenStrength] = useState("");
+  async function runGenerate() {
+    setBusy("Creating branded photo (can take up to a minute)…");
+    try {
+      const r = await generate({ data: { name: f.name, strength: genStrength, format: genFormat } });
+      setF((prev) => ({ ...prev, image_url: r.url }));
+      setFile(null);
+      toast.success("Photo created — press Save to keep it");
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Image generation failed");
+    } finally {
+      setBusy(null);
+    }
+  }
 
   async function save(e: React.FormEvent) {
     e.preventDefault();
@@ -200,6 +216,12 @@ function ProductForm({ product, onClose }: { product: Product | null; onClose: (
       <label className="text-sm">Stock<input type="number" min="0" required className={field} value={f.stock} onChange={(e) => setF({ ...f, stock: e.target.value })} /></label>
       <label className="text-sm">Badge (optional)<input className={field} placeholder="e.g. New, Best seller" value={f.tag} onChange={(e) => setF({ ...f, tag: e.target.value })} /></label>
       <label className="text-sm">Photo<input type="file" accept="image/*" className={field} onChange={(e) => setFile(e.target.files?.[0] ?? null)} /></label>
+      <div className="grid gap-3 rounded-xl border bg-background p-3 text-sm md:col-span-2 sm:grid-cols-[auto_1fr_auto_auto] sm:items-end">
+        {f.image_url ? <img src={f.image_url} alt="Product photo preview" className="h-20 w-20 rounded-lg border object-cover" /> : <div className="h-20 w-20 rounded-lg border bg-muted" />}
+        <label>AI branded photo — strength (optional)<input className={field} placeholder="e.g. 10mg" value={genStrength} onChange={(e) => setGenStrength(e.target.value)} /></label>
+        <label>Style<select className={field} value={genFormat} onChange={(e) => setGenFormat(e.target.value as "vial" | "pack")}><option value="vial">Single bottle (vial)</option><option value="pack">Pack / box</option></select></label>
+        <Button type="button" disabled={!!busy || !f.name.trim()} onClick={runGenerate} className="rounded-full bg-primary px-4 py-2 font-semibold text-primary-foreground disabled:opacity-50">Generate photo</Button>
+      </div>
       <label className="text-sm md:col-span-2">Description<textarea className={field} value={f.description} onChange={(e) => setF({ ...f, description: e.target.value })} /></label>
       <label className="text-sm md:col-span-2">Verified specifications<textarea className={field} value={f.specifications} onChange={e=>setF({...f,specifications:e.target.value})} /></label>
       <label className="text-sm">Documentation URL <span className="text-muted-foreground">(optional)</span><input type="url" placeholder="https://… (leave blank if none)" className={field} value={f.documentation_url} onChange={e=>setF({...f,documentation_url:e.target.value})} /></label>
