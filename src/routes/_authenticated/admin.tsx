@@ -9,6 +9,7 @@ import { AdminInbox } from "@/components/AdminInbox";
 import { Button } from "@/components/ui/button";
 import { safeHttps } from "@/lib/messaging-schema";
 import { canonicalOrigin } from "@/lib/storefront";
+import { generateProductDetails } from "@/lib/product-details.functions";
 import { enhanceProductImage, generateBrandedProductImage } from "@/lib/images.functions";
 import { certificatesQuery, formatCertDates, type Certificate } from "@/lib/certificates";
 
@@ -144,6 +145,23 @@ function ProductForm({ product, onClose }: { product: Product | null; onClose: (
   const generate = useServerFn(generateBrandedProductImage);
   const [genFormat, setGenFormat] = useState<"vial" | "pack">("vial");
   const [genStrength, setGenStrength] = useState("");
+  const genDetails = useServerFn(generateProductDetails);
+  async function runDetails() {
+    setBusy("Researching product details…");
+    try {
+      const r = await genDetails({ data: { name: f.name, category: f.category } });
+      setF((prev) => ({
+        ...prev,
+        description: prev.description.trim() ? prev.description : r.description,
+        specifications: prev.specifications.trim() ? prev.specifications : r.specifications,
+      }));
+      toast.success("Details filled in where empty — review, then Save");
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Could not generate details");
+    } finally {
+      setBusy(null);
+    }
+  }
   async function runGenerate() {
     setBusy("Creating branded photo (can take up to a minute)…");
     try {
@@ -221,6 +239,11 @@ function ProductForm({ product, onClose }: { product: Product | null; onClose: (
         <label>AI branded photo — strength (optional)<input className={field} placeholder="e.g. 10mg" value={genStrength} onChange={(e) => setGenStrength(e.target.value)} /></label>
         <label>Style<select className={field} value={genFormat} onChange={(e) => setGenFormat(e.target.value as "vial" | "pack")}><option value="vial">Single bottle (vial)</option><option value="pack">Pack / box</option></select></label>
         <Button type="button" disabled={!!busy || !f.name.trim()} onClick={runGenerate} className="rounded-full bg-primary px-4 py-2 font-semibold text-primary-foreground disabled:opacity-50">Generate photo</Button>
+      </div>
+      <div className="flex flex-wrap items-center gap-3 text-sm md:col-span-2">
+        <Button type="button" disabled={!!busy || !f.name.trim()} onClick={runDetails} className="rounded-full border px-4 py-2 font-semibold disabled:opacity-50">Write description & specs with AI</Button>
+        <span className="text-muted-foreground">Fills only empty fields, using published facts.</span>
+        {busy && <span className="text-muted-foreground">{busy}</span>}
       </div>
       <label className="text-sm md:col-span-2">Description<textarea className={field} value={f.description} onChange={(e) => setF({ ...f, description: e.target.value })} /></label>
       <label className="text-sm md:col-span-2">Verified specifications<textarea className={field} value={f.specifications} onChange={e=>setF({...f,specifications:e.target.value})} /></label>
