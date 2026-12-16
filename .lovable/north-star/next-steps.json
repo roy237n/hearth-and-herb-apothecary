@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "run_id": "01a28090-3d62-75bb-b3a8-6e68c3ed5020",
+  "refreshed_at": "2026-12-16T20:35:48.258534816Z",
+  "nudged_at": "2026-12-16T20:09:20.066Z",
+  "period": "December 9 – December 16, 2026",
+  "window": {
+    "from": "2026-12-09",
+    "to": "2026-12-16",
+    "visits": 17
+  },
+  "reports": [],
+  "steps": [
+    {
+      "id": "invite-past-buyers-to-shop",
+      "lane": "reach",
+      "title": "Invite your existing buyers to order from the shop",
+      "status": "open",
+      "problem": "Few researchers reach the shop yet",
+      "cause": "The shop has no steady way yet to bring past and current buyers to it.",
+      "kind": "change",
+      "target": {
+        "metric": "Orders placed each week",
+        "window_days": 14
+      },
+      "cta": "Message your current buyers",
+      "change": "Send buyers you talk to on WhatsApp your shop's own address, so they can order there.",
+      "message": "Few buyers reach my shop yet. Help me write a short WhatsApp message I can send to buyers I already talk to, inviting them to browse the shop at my own domain and place their next order through the \"Place order via WhatsApp\" button. Ask me which products to feature first. Step ID: invite-past-buyers-to-shop, in .lovable/north-star/next-steps.json.",
+      "context": "Week of 2026-12-09 to 2026-12-16: 17 visits in total, 0 looked automated; 7 of them opened the admin page (likely the owner), 7 opened the home page, 5 the shop, none recorded on the order page. 3 visits arrived from the custom domain, 14 with no referring site. The app is live for everyone at its custom domain. No marketing plan is saved yet. Follow the marketing skill for the message; this is an action outside the app."
+    },
+    {
+      "id": "save-each-order-placed",
+      "lane": "measurement",
+      "title": "Save each order buyers place",
+      "status": "open",
+      "problem": "You can't see the orders buyers place on the site",
+      "cause": "Place order via WhatsApp only opens WhatsApp, so the Orders tab in your admin stays empty and orders per week can't be counted.",
+      "kind": "feature",
+      "target": {
+        "metric": "Orders placed each week",
+        "window_days": 14
+      },
+      "cta": "Save each order placed",
+      "change": "Store items, total and buyer details on Place order, so they show in your admin Orders tab.",
+      "message": "When a buyer presses \"Place order via WhatsApp\" on the order page, nothing is saved, so my admin Orders tab stays empty and I can't count orders each week. Save each order (items, quantities, total, name, email, country, payment method, notes) when the button is pressed, before WhatsApp opens, so it appears in my Orders tab with a status I can update. Step ID: save-each-order-placed, in .lovable/north-star/next-steps.json.",
+      "context": "The order page builds a WhatsApp message and opens it; it saves nothing. The admin already has an Orders tab that lists saved orders and lets the owner change their status, but nothing on the public site creates them; the saved order shape expects a phone and address that the order form does not ask for yet. Week of 2026-12-09 to 2026-12-16: 17 visits, 0 looked automated, none recorded on the order page. Save through a server function with input checks, so saved orders count the metric."
+    }
+  ]
+}
