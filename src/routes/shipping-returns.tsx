@@ -1,17 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { LegalPage } from "@/components/LegalPage";
+import { storefrontQuery } from "@/lib/storefront";
+import { contentHead } from "@/lib/product-pages";
 
 export const Route = createFileRoute("/shipping-returns")({
-  head: () => ({
-    meta: [
-      { title: "Shipping & Returns — GL Biochem Peptide" },
-      { name: "description", content: "Shipping, delivery and returns information for GL Biochem Peptide product orders." },
-      { property: "og:title", content: "Shipping & Returns — GL Biochem Peptide" },
-      { property: "og:description", content: "Shipping, delivery and returns information for GL Biochem Peptide product orders." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-    ],
-  }),
+  loader: ({context}) => context.queryClient.ensureQueryData(storefrontQuery),
+  head: ({loaderData}) => contentHead('Shipping & Returns — GL Biochem Peptide', 'Shipping, delivery and returns information for GL Biochem Peptide product orders.', "/shipping-returns", loaderData?.settings),
   component: ShippingReturns,
 });
 

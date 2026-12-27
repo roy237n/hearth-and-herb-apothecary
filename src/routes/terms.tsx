@@ -1,17 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { LegalPage } from "@/components/LegalPage";
+import { storefrontQuery } from "@/lib/storefront";
+import { contentHead } from "@/lib/product-pages";
 
 export const Route = createFileRoute("/terms")({
-  head: () => ({
-    meta: [
-      { title: "Terms & Conditions — GL Biochem Peptide" },
-      { name: "description", content: "Terms and conditions for using the GL Biochem Peptide website and making product enquiries." },
-      { property: "og:title", content: "Terms & Conditions — GL Biochem Peptide" },
-      { property: "og:description", content: "Terms and conditions for using the GL Biochem Peptide website and making product enquiries." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-    ],
-  }),
+  loader: ({context}) => context.queryClient.ensureQueryData(storefrontQuery),
+  head: ({loaderData}) => contentHead('Terms & Conditions — GL Biochem Peptide', 'Terms and conditions for using the GL Biochem Peptide website and making product enquiries.', "/terms", loaderData?.settings),
   component: Terms,
 });
 

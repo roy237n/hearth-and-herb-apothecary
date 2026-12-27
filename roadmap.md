@@ -1,3 +1,9 @@
+# Current product pages and SEO
+- [x] Replace product popups with dedicated pages, prominent ordering, tabbed details and similar products.
+- [x] Add public product sitemap entries, canonical URLs and factual SEO metadata.
+- [x] Verify desktop/tablet/phone behaviour, unavailable links and 25 passing tests.
+- [ ] Google indexing confirmation waits on publishing and Google Search Console access.
+
 # Premium peptide store update
 
 ## Current widget and build fix

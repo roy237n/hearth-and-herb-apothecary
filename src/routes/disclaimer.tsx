@@ -1,17 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { LegalPage } from "@/components/LegalPage";
+import { storefrontQuery } from "@/lib/storefront";
+import { contentHead } from "@/lib/product-pages";
 
 export const Route = createFileRoute("/disclaimer")({
-  head: () => ({
-    meta: [
-      { title: "Product & Medical Disclaimer — GL Biochem Peptide" },
-      { name: "description", content: "Important information about the intended use of peptide products listed by GL Biochem Peptide." },
-      { property: "og:title", content: "Product & Medical Disclaimer — GL Biochem Peptide" },
-      { property: "og:description", content: "Important information about the intended use of peptide products listed by GL Biochem Peptide." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-    ],
-  }),
+  loader: ({context}) => context.queryClient.ensureQueryData(storefrontQuery),
+  head: ({loaderData}) => contentHead('Product & Medical Disclaimer — GL Biochem Peptide', 'Important information about the intended use of peptide products listed by GL Biochem Peptide.', "/disclaimer", loaderData?.settings),
   component: Disclaimer,
 });
 

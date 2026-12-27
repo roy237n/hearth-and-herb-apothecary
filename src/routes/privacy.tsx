@@ -1,17 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { LegalPage } from "@/components/LegalPage";
+import { storefrontQuery } from "@/lib/storefront";
+import { contentHead } from "@/lib/product-pages";
 
 export const Route = createFileRoute("/privacy")({
-  head: () => ({
-    meta: [
-      { title: "Privacy Policy — GL Biochem Peptide" },
-      { name: "description", content: "How GL Biochem Peptide collects, uses and protects personal information submitted through this website." },
-      { property: "og:title", content: "Privacy Policy — GL Biochem Peptide" },
-      { property: "og:description", content: "How GL Biochem Peptide collects, uses and protects personal information submitted through this website." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-    ],
-  }),
+  loader: ({context}) => context.queryClient.ensureQueryData(storefrontQuery),
+  head: ({loaderData}) => contentHead('Privacy Policy — GL Biochem Peptide', 'How GL Biochem Peptide collects, uses and protects personal information submitted through this website.', "/privacy", loaderData?.settings),
   component: Privacy,
 });
 

@@ -19,6 +19,7 @@ const PAYMENT_METHODS = [
 export const Route = createFileRoute("/checkout")({
   head: () => ({
     meta: [
+      { name: "robots", content: "noindex, nofollow" },
       { title: "Place an Order — GL Biochem Peptide" },
       { name: "description", content: "Select your products and preferred payment method, then send your order to GL Biochem Peptide on WhatsApp for confirmation." },
       { property: "og:title", content: "Place an Order — GL Biochem Peptide" },
