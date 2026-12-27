@@ -1,0 +1,2 @@
+ALTER TABLE public.products ADD COLUMN IF NOT EXISTS image_urls text[] NOT NULL DEFAULT '{}';
+COMMENT ON COLUMN public.products.image_urls IS 'Additional product gallery photos; image_url remains the main catalogue photo.';

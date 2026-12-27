@@ -29,6 +29,13 @@
       "when": 1793857982573,
       "tag": "0003_admin_presence",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798360372209,
+      "tag": "0004_product_photo_gallery",
+      "breakpoints": true
     }
   ]
 }

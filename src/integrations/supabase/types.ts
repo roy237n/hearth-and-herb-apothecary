@@ -28,6 +28,7 @@ export type Database = {
           name: string
           publicly_visible: boolean
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string
@@ -67,6 +68,7 @@ export type Database = {
           name: string
           token_hash: string
         }
+        ComputedFields: never
         Insert: {
           admin_read_at?: string
           archived?: boolean
@@ -97,6 +99,7 @@ export type Database = {
           id: string
           sender: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           conversation_id: string
@@ -132,6 +135,7 @@ export type Database = {
           name: string
           subject: string
         }
+        ComputedFields: never
         Insert: {
           archived?: boolean
           created_at?: string
@@ -160,6 +164,7 @@ export type Database = {
           key: string
           started_at: string
         }
+        ComputedFields: never
         Insert: {
           hits?: number
           key: string
@@ -178,18 +183,19 @@ export type Database = {
           created_at: string
           customer_name: string
           id: string
-          items: Json
+          items: NonNullable<Json>
           notes: string | null
           phone: string
           status: string
           total: number
         }
+        ComputedFields: never
         Insert: {
           address: string
           created_at?: string
           customer_name: string
           id?: string
-          items: Json
+          items: NonNullable<Json>
           notes?: string | null
           phone: string
           status?: string
@@ -200,7 +206,7 @@ export type Database = {
           created_at?: string
           customer_name?: string
           id?: string
-          items?: Json
+          items?: NonNullable<Json>
           notes?: string | null
           phone?: string
           status?: string
@@ -219,6 +225,7 @@ export type Database = {
           featured: boolean
           id: string
           image_url: string | null
+          image_urls: string[]
           intended_use: string
           name: string
           price: number
@@ -227,6 +234,7 @@ export type Database = {
           stock: number
           tag: string | null
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           catalogue_visible?: boolean
@@ -237,6 +245,7 @@ export type Database = {
           featured?: boolean
           id?: string
           image_url?: string | null
+          image_urls?: string[]
           intended_use?: string
           name: string
           price?: number
@@ -255,6 +264,7 @@ export type Database = {
           featured?: boolean
           id?: string
           image_url?: string | null
+          image_urls?: string[]
           intended_use?: string
           name?: string
           price?: number
@@ -291,6 +301,7 @@ export type Database = {
           shop_seo_description: string
           shop_seo_title: string
         }
+        ComputedFields: never
         Insert: {
           address?: string
           admin_last_seen?: string | null
@@ -349,6 +360,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
