@@ -25,9 +25,14 @@ export const settingsQuery = queryOptions({
 });
 
 export type CartItem = { id: string; name: string; price: number; qty: number };
+export function ensureCartProduct(items: CartItem[], product: Product): CartItem[] {
+  if (product.stock <= 0 || items.some(item => item.id === product.id)) return items;
+  return [...items, { id: product.id, name: product.name, price: Number(product.price), qty: 1 }];
+}
 type CartCtx = {
   items: CartItem[];
   add: (p: Product) => void;
+  ensure: (p: Product) => void;
   setQty: (id: string, qty: number) => void;
   clear: () => void;
   count: number;
@@ -56,9 +61,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const setQty = (id: string, qty: number) =>
     setItems((cur) => (qty <= 0 ? cur.filter((i) => i.id !== id) : cur.map((i) => (i.id === id ? { ...i, qty } : i))));
   const clear = () => setItems([]);
+  const ensure = (p: Product) => setItems(cur => ensureCartProduct(cur, p));
   const count = items.reduce((s, i) => s + i.qty, 0);
   const subtotal = items.reduce((s, i) => s + i.qty * i.price, 0);
-  return <Ctx.Provider value={{ items, add, setQty, clear, count, subtotal }}>{children}</Ctx.Provider>;
+  return <Ctx.Provider value={{ items, add, ensure, setQty, clear, count, subtotal }}>{children}</Ctx.Provider>;
 }
 
 export function useCart() {

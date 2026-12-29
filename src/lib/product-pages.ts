@@ -1,6 +1,7 @@
 import type { Product, Settings } from './store';
 import { canonicalOrigin } from './storefront';
 import { safeHttps } from './messaging-schema';
+import { productPhotos } from './product-photos';
 export const PUBLIC_ORIGIN = 'https://www.glbiochempeptid.org';
 export function productSlug(product: Pick<Product, 'id' | 'name'>) {
   const name = product.name.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'product';
@@ -20,8 +21,9 @@ export function contentHead(title: string, description: string, path: string, se
 }
 export function productHead(product: Product, settings?: Settings | null) {
   const path = `/product/${productSlug(product)}`;
+  const photos = productPhotos(product);
   const description = `${product.name} from GL Biochem Peptide. ${product.description?.replace(/\s+/g, ' ').trim() || 'Review product specifications and enquire about availability and supporting documentation.'}`.slice(0, 160);
-  return { ...contentHead(`${product.name} | GL Biochem Peptide`, description, path, settings, product.image_url), scripts: [{ type: 'application/ld+json', children: JSON.stringify({'@context':'https://schema.org','@type':'Product',name:product.name,description,category:product.category,url:publicOrigin(settings)+path,...(safeHttps(product.image_url || "")?{image:safeHttps(product.image_url || "")}:{}),brand:{'@type':'Brand',name:'GL Biochem Peptide'}}).replace(/</g,'\\u003c') }] };
+  return { ...contentHead(`${product.name} | GL Biochem Peptide`, description, path, settings, photos[0]), scripts: [{ type: 'application/ld+json', children: JSON.stringify({'@context':'https://schema.org','@type':'Product',name:product.name,description,category:product.category,url:publicOrigin(settings)+path,...(photos.length?{image:photos}:{}),brand:{'@type':'Brand',name:'GL Biochem Peptide'}}).replace(/</g,'\\u003c') }] };
 }
 export function sitemapPaths(products: Product[]) {
   return ['', '/shop', '/services-contact', '/terms', '/privacy', '/shipping-returns', '/disclaimer', ...products.filter(p=>p.active && p.catalogue_visible).map(p=>`/product/${productSlug(p)}`)];

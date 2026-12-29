@@ -1,3 +1,8 @@
+# Current Project monitoring fixes
+- [ ] Prevent Place an order from increasing an existing cart quantity.
+- [ ] Finish administrator multi-photo uploads and customer photo gallery.
+- [ ] Verify ordering, saved galleries, tests and build; resolve both findings.
+
 # Current product pages and SEO
 - [x] Replace product popups with dedicated pages, prominent ordering, tabbed details and similar products.
 - [x] Add public product sitemap entries, canonical URLs and factual SEO metadata.

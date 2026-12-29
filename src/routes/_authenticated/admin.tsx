@@ -12,6 +12,7 @@ import { canonicalOrigin } from "@/lib/storefront";
 import { generateProductDetails } from "@/lib/product-details.functions";
 import { enhanceProductImage, generateBrandedProductImage } from "@/lib/images.functions";
 import { certificatesQuery, formatCertDates, type Certificate } from "@/lib/certificates";
+import { mainProductPhoto, productPhotos } from "@/lib/product-photos";
 
 export const Route = createFileRoute("/_authenticated/admin")({
   head: () => ({
@@ -88,7 +89,7 @@ function Admin() {
   );
 }
 
-const empty = { name: "", category: "", description: "", price: "0", stock: "0", tag: "", requires_prescription: false, active: true, catalogue_visible: true, specifications: "", documentation_url: "", intended_use: "", featured: false, image_url: null as string | null };
+const empty = { name: "", category: "", description: "", price: "0", stock: "0", tag: "", requires_prescription: false, active: true, catalogue_visible: true, specifications: "", documentation_url: "", intended_use: "", featured: false, image_url: null as string | null, image_urls: [] as string[] };
 
 function ProductsTab() {
   const qc = useQueryClient();
@@ -109,7 +110,7 @@ function ProductsTab() {
         <h2 className="font-display text-2xl font-bold">Products ({products.length})</h2>
         <Button onClick={() => setEditing("new")} className="rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground">+ Add product</Button>
       </div>
-      {editing && <ProductForm product={editing === "new" ? null : editing} onClose={() => setEditing(null)} />}
+      {editing && <ProductForm key={editing === "new" ? "new" : editing.id} product={editing === "new" ? null : editing} onClose={() => setEditing(null)} />}
       <div className="mt-6 space-y-3">
         {products.map((p) => (
           <div key={p.id} className="flex flex-wrap items-center gap-3 rounded-xl border bg-card p-3 sm:flex-nowrap sm:gap-4">
@@ -140,6 +141,7 @@ function ProductForm({ product, onClose }: { product: Product | null; onClose: (
       : empty,
   );
   const [file, setFile] = useState<File | null>(null);
+  const [galleryFiles, setGalleryFiles] = useState<File[]>([]);
   const [hq, setHq] = useState(false);
   const [busy, setBusy] = useState<string | null>(null);
   const generate = useServerFn(generateBrandedProductImage);
@@ -180,6 +182,7 @@ function ProductForm({ product, onClose }: { product: Product | null; onClose: (
     e.preventDefault();
     if (f.documentation_url && !safeHttps(f.documentation_url)) { toast.error("Documentation must use a valid HTTPS URL"); return; }
     let image_url = f.image_url;
+    let image_urls = [...(f.image_urls ?? [])];
     try {
       if (file) {
         setBusy("Uploading photo…");
@@ -191,7 +194,25 @@ function ProductForm({ product, onClose }: { product: Product | null; onClose: (
         image_url = r.url;
         if (r.warning) toast.warning(r.warning);
         else if (r.enhanced) toast.success("Photo upgraded to high quality");
+        setF(prev => ({ ...prev, image_url }));
+        setFile(null);
       }
+      for (const photo of galleryFiles) {
+        setBusy(`Uploading ${photo.name}…`);
+        const path = `originals/${crypto.randomUUID()}-${photo.name.replace(/[^a-z0-9.]/gi, "_")}`;
+        const bucket = supabase.storage.from("product-images");
+        const uploaded = await bucket.upload(path, photo, { contentType: photo.type });
+        if (uploaded.error) throw uploaded.error;
+        const signed = await bucket.createSignedUrl(path, 60 * 60 * 24 * 365 * 10);
+        if (signed.error || !signed.data) throw signed.error ?? new Error("Could not create photo link");
+        if (!image_url) image_url = signed.data.signedUrl;
+        else image_urls.push(signed.data.signedUrl);
+        const savedMain = image_url;
+        const savedExtras = [...image_urls];
+        setF(prev => ({ ...prev, image_url: savedMain, image_urls: savedExtras }));
+        setGalleryFiles(prev => prev.filter(item => item !== photo));
+      }
+      image_urls = productPhotos({ image_url, image_urls }).filter(url => url !== image_url);
       setBusy("Saving…");
       const row = {
         name: f.name.trim(),
@@ -208,6 +229,7 @@ function ProductForm({ product, onClose }: { product: Product | null; onClose: (
         intended_use: f.intended_use.trim(),
         featured: f.featured,
         image_url,
+        image_urls,
       };
       const { error } = product
         ? await supabase.from("products").update(row).eq("id", product.id)
@@ -215,7 +237,7 @@ function ProductForm({ product, onClose }: { product: Product | null; onClose: (
       if (error) throw error;
       toast.success("Saved");
       qc.invalidateQueries({ queryKey: ["products"] });
-    qc.invalidateQueries({ queryKey: ["storefront"] });
+      qc.invalidateQueries({ queryKey: ["storefront"] });
       onClose();
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Something went wrong");
@@ -234,6 +256,32 @@ function ProductForm({ product, onClose }: { product: Product | null; onClose: (
       <label className="text-sm">Stock<input type="number" min="0" required className={field} value={f.stock} onChange={(e) => setF({ ...f, stock: e.target.value })} /></label>
       <label className="text-sm">Badge (optional)<input className={field} placeholder="e.g. New, Best seller" value={f.tag} onChange={(e) => setF({ ...f, tag: e.target.value })} /></label>
       <label className="text-sm">Photo<input type="file" accept="image/*" className={field} onChange={(e) => setFile(e.target.files?.[0] ?? null)} /></label>
+      <section className="min-w-0 rounded-xl border bg-background p-3 md:col-span-2" aria-label="Product photo gallery">
+        <h4 className="font-semibold">Product photo gallery</h4>
+        <p className="mt-1 text-sm text-muted-foreground">Keep a main photo for the shop and add more views for the product page. Changes are applied when you save. Extra uploads do not use AI credits.</p>
+        <label className="mt-3 block text-sm">Additional photos<input type="file" accept="image/*" multiple disabled={!!busy} className={field} onChange={e => {
+          const selected = Array.from(e.target.files ?? []);
+          if (selected.some(photo => !photo.type.startsWith("image/"))) { toast.error("Choose image files only"); return; }
+          setGalleryFiles(prev => [...prev, ...selected]);
+          e.target.value = "";
+        }} /></label>
+        <div className="mt-3 flex flex-wrap gap-3">
+          {productPhotos(f).map((url, index) => <div key={url} className="w-32 rounded-lg border p-2 text-xs">
+            <img src={url} alt={`Saved product photo ${index + 1}`} width={112} height={112} loading="lazy" className="aspect-square w-full object-contain" />
+            <p className="my-2">{url === f.image_url ? "Main photo" : `Additional photo ${index + 1}`}</p>
+            {url !== f.image_url && <Button type="button" disabled={!!busy} variant="outline" size="sm" className="mb-1 w-full text-xs" onClick={() => { setF(prev => ({ ...prev, ...mainProductPhoto(prev, url) })); setFile(null); }}>Use as main</Button>}
+            <Button type="button" disabled={!!busy} variant="outline" size="sm" className="w-full text-xs" aria-label={`Remove saved photo ${index + 1}`} onClick={() => setF(prev => {
+              const remaining = productPhotos(prev).filter(photo => photo !== url);
+              return { ...prev, image_url: remaining[0] ?? null, image_urls: remaining.slice(1) };
+            })}>Remove</Button>
+          </div>)}
+          {galleryFiles.map((photo, index) => <div key={`${photo.name}-${index}`} className="w-32 rounded-lg border p-2 text-xs">
+            <PendingPhoto photo={photo} />
+            <p className="my-2 break-words">{photo.name} — not saved yet</p>
+            <Button type="button" disabled={!!busy} variant="outline" size="sm" className="w-full text-xs" aria-label={`Remove pending photo ${index + 1}`} onClick={() => setGalleryFiles(prev => prev.filter((_, i) => i !== index))}>Remove</Button>
+          </div>)}
+        </div>
+      </section>
       <div className="grid gap-3 rounded-xl border bg-background p-3 text-sm md:col-span-2 sm:grid-cols-[auto_1fr_auto_auto] sm:items-end">
         {f.image_url ? <img src={f.image_url} alt="Product photo preview" className="h-20 w-20 rounded-lg border object-cover" /> : <div className="h-20 w-20 rounded-lg border bg-muted" />}
         <label>AI branded photo — strength (optional)<input className={field} placeholder="e.g. 10mg" value={genStrength} onChange={(e) => setGenStrength(e.target.value)} /></label>
@@ -263,6 +311,16 @@ function ProductForm({ product, onClose }: { product: Product | null; onClose: (
       </div>
     </form>
   );
+}
+
+function PendingPhoto({ photo }: { photo: File }) {
+  const [url, setUrl] = useState("");
+  useEffect(() => {
+    const preview = URL.createObjectURL(photo);
+    setUrl(preview);
+    return () => URL.revokeObjectURL(preview);
+  }, [photo]);
+  return url ? <img src={url} alt={`Pending photo ${photo.name}`} width={112} height={112} className="aspect-square w-full object-contain" /> : <div className="aspect-square bg-muted" />;
 }
 
 function OrdersTab() {
