@@ -1,3 +1,9 @@
+# Current supplement and laboratory-supply drafts
+- [x] Store the Warrior Lab L-Glutamine and AlphaAmino Bacteriostatic Water photos as permanent site assets.
+- [x] Add both products as hidden drafts with full factual descriptions and specifications, without invented prices or stock.
+- [x] Verify both photos load, the records are saved and neither draft appears in the public shop.
+- [ ] Administrator sets real prices and stock, then approves and publishes the drafts.
+
 # Current uploaded peptide drafts
 - [x] Upload the five new peptide product photo sets as permanent site assets.
 - [x] Add Epithalon, AOD-9604, Sermorelin, Selank spray and Ipamorelin as hidden drafts with factual details and no invented prices, stock or purity claims.
