@@ -1,3 +1,8 @@
+# Current uploaded peptide drafts
+- [x] Upload the five new peptide product photo sets as permanent site assets.
+- [x] Add Epithalon, AOD-9604, Sermorelin, Selank spray and Ipamorelin as hidden drafts with factual details and no invented prices, stock or purity claims.
+- [x] Verify both Epithalon photos, the saved records and that all five drafts remain publicly hidden.
+
 # Current uploaded-product drafts
 - [x] Upload the four eligible product photos as permanent site assets.
 - [x] Add Hydration Complex, Omega 3 Hi-Po, Magnesium Bisglycinate and BPC-157 as hidden drafts with factual details and no invented prices or stock.
