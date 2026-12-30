@@ -1,3 +1,8 @@
+# Current uploaded-product drafts
+- [x] Upload the four eligible product photos as permanent site assets.
+- [x] Add Hydration Complex, Omega 3 Hi-Po, Magnesium Bisglycinate and BPC-157 as hidden drafts with factual details and no invented prices or stock.
+- [x] Verify the saved records, photo loading and public draft visibility; existing KLOW and GHRP-6 listings unchanged.
+
 # Current Project monitoring fixes
 - [x] Prevent Place an order from increasing an existing cart quantity.
 - [x] Finish administrator multi-photo uploads and customer photo gallery.
