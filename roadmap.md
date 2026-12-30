@@ -1,7 +1,7 @@
 # Current Project monitoring fixes
-- [ ] Prevent Place an order from increasing an existing cart quantity.
-- [ ] Finish administrator multi-photo uploads and customer photo gallery.
-- [ ] Verify ordering, saved galleries, tests and build; resolve both findings.
+- [x] Prevent Place an order from increasing an existing cart quantity.
+- [x] Finish administrator multi-photo uploads and customer photo gallery.
+- [x] Verify ordering and persisted galleries using temporary admin records, browser checks and 34 passing tests; build OK.
 
 # Current product pages and SEO
 - [x] Replace product popups with dedicated pages, prominent ordering, tabbed details and similar products.

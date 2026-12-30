@@ -4,7 +4,7 @@ type PhotoFields = { image_url: string | null; image_urls?: string[] };
 
 export function productPhotos(product: PhotoFields): string[] {
   return [...new Set([product.image_url, ...(product.image_urls ?? [])]
-    .map(url => safeHttps(url ?? ''))
+    .map(url => url?.startsWith('/') && !url.startsWith('//') && !url.includes('\\') ? url : safeHttps(url ?? ''))
     .filter((url): url is string => !!url))];
 }
 

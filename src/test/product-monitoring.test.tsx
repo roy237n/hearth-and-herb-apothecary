@@ -31,6 +31,9 @@ describe('multiple product pictures', () => {
     expect(productPhotos({ image_url: product.image_url })).toEqual([product.image_url]);
     expect(productPhotos({ ...product, image_url: null })).toEqual(product.image_urls);
   });
+  it('preserves existing hosted app-relative photos without accepting external protocol-relative links', () => {
+    expect(productPhotos({ image_url: '/__l5e/assets-v1/front.jpg', image_urls: ['//other.example/photo.jpg'] })).toEqual(['/__l5e/assets-v1/front.jpg']);
+  });
   it('lets customers select every photo in the gallery', () => {
     render(<ProductPhotoGallery product={product} />);
     fireEvent.click(screen.getByRole('button', { name: 'View photo 3' }));

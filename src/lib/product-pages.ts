@@ -21,7 +21,7 @@ export function contentHead(title: string, description: string, path: string, se
 }
 export function productHead(product: Product, settings?: Settings | null) {
   const path = `/product/${productSlug(product)}`;
-  const photos = productPhotos(product);
+  const photos = productPhotos(product).map(safeHttps).filter((url): url is string => !!url);
   const description = `${product.name} from GL Biochem Peptide. ${product.description?.replace(/\s+/g, ' ').trim() || 'Review product specifications and enquire about availability and supporting documentation.'}`.slice(0, 160);
   return { ...contentHead(`${product.name} | GL Biochem Peptide`, description, path, settings, photos[0]), scripts: [{ type: 'application/ld+json', children: JSON.stringify({'@context':'https://schema.org','@type':'Product',name:product.name,description,category:product.category,url:publicOrigin(settings)+path,...(photos.length?{image:photos}:{}),brand:{'@type':'Brand',name:'GL Biochem Peptide'}}).replace(/</g,'\\u003c') }] };
 }
