@@ -1,3 +1,8 @@
+# Current enquiry copy and image enhancement
+- [x] Expand all six Product & ordering enquiries answers with detailed specification, documentation, support, destination, ordering and medical-limit guidance.
+- [x] Enhance all 29 public product photos and eight homepage/support images using non-generative sharpening, contrast and resizing that preserve subjects and labels.
+- [x] Verify all public images load, hidden drafts remain unchanged, desktop/mobile enquiry layout works, 34 tests pass and build OK.
+
 # Current storefront polish
 - [x] Replace the laboratory photo in the customer-support card with a dedicated support image.
 - [x] Improve the official-site warning, staff sign-in, and customer contact actions without changing the site structure.
