@@ -1,3 +1,9 @@
+# Current storefront polish
+- [x] Replace the laboratory photo in the customer-support card with a dedicated support image.
+- [x] Improve the official-site warning, staff sign-in, and customer contact actions without changing the site structure.
+- [x] Add subtle scroll-driven reveals with reduced-motion support and clearer navigation accessibility.
+- [x] Verify desktop/mobile behaviour, warning and contact links, image loading, 34 passing tests and build OK.
+
 # Current supplement and laboratory-supply drafts
 - [x] Store the Warrior Lab L-Glutamine and AlphaAmino Bacteriostatic Water photos as permanent site assets.
 - [x] Add both products as hidden drafts with full factual descriptions and specifications, without invented prices or stock.

@@ -2,7 +2,7 @@ import { Link } from '@tanstack/react-router';
 import { Button } from '@/components/ui/button';
 import { productSlug } from '@/lib/product-pages';
 import { useCart, type Product } from '@/lib/store';
-export function FAQ() {return <section className="mx-auto max-w-5xl px-4 py-10"><h2 className="font-display text-2xl font-semibold">Product & ordering enquiries</h2><div className="mt-5 divide-y">{[
+export function FAQ() {return <section className="scroll-reveal mx-auto max-w-5xl px-4 py-10"><h2 className="font-display text-2xl font-semibold">Product & ordering enquiries</h2><div className="mt-5 divide-y">{[
  ['Where can I review product specifications?','Open the product details for listed specifications, intended use and linked documents. Contact our team for any additional information you need.'],
  ['Are batch-specific COAs available?','Availability varies by product and batch. Request the relevant COA and match the product name, lot number, methods and results. A COA is not evidence of medical approval.'],
  ['How do I contact customer support?','Use WhatsApp, the enquiry form or customer chat. Include the product name, quantity and batch reference. Return to the same browser to view chat replies; clearing browser storage removes access.'],

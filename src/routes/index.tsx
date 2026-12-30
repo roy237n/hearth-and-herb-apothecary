@@ -7,6 +7,7 @@ const laboratoryTeam = homepageImages.team;
 const laboratorySample = homepageImages.sample;
 const laboratoryPipette = homepageImages.pipette;
 const laboratoryWorkbench = homepageImages.workbench;
+const customerSupport = homepageImages.support;
 import { PeptideInformation, ResearcherBenefits } from "@/components/PeptideInformation";
 import { storefrontQuery, pageHead, overview, documentationOverview } from "@/lib/storefront";
 import { Button } from "@/components/ui/button";
@@ -73,8 +74,8 @@ function Index() {
               <p className="relative z-10 mt-2 text-sm leading-relaxed text-muted-foreground">Product specifications<br />Batch documentation enquiries<br />China & UK · International service enquiries</p>
               <Benzene className="absolute -bottom-10 -right-4 w-36 text-foreground/70" />
             </div>
-            <div className="relative min-h-[200px] overflow-hidden">
-              <img src={laboratorySample} alt="Scientist preparing a laboratory sample" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+            <div className="group relative min-h-[200px] overflow-hidden">
+              <img src={customerSupport} alt="Customer support specialist wearing a headset at a service desk" width={1200} height={800} data-testid="customer-support-image" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 motion-safe:group-hover:scale-105" />
               <div className="absolute inset-0 bg-gradient-to-r from-deep/90 via-deep/60 to-transparent" />
               <div className="relative p-7 text-primary-foreground">
                 <p className="font-display text-lg font-semibold">Customer support</p>
@@ -89,19 +90,19 @@ function Index() {
       <ResearcherBenefits />
 
       {/* Welcome text */}
-      <section className="mx-auto max-w-5xl px-4 py-10 text-center">
+      <section className="scroll-reveal mx-auto max-w-5xl px-4 py-10 text-center">
         <h2 className="font-display text-2xl font-semibold md:text-3xl">Peptide sourcing. Clear specifications. Direct support.</h2>
         <p className="mx-auto mt-4 max-w-3xl leading-relaxed text-muted-foreground">
           {s?.home_intro || s?.business_description || overview}
         </p>
       </section>
 
-      <section id="shop" className="mx-auto max-w-7xl px-4 py-12">
+      <section id="shop" className="scroll-reveal mx-auto max-w-7xl px-4 py-12">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b pb-3"><h2 className="font-display text-2xl font-semibold">Featured peptide products</h2><Button asChild variant="link"><Link to="/shop">View catalogue</Link></Button></div>
         <p className="mt-3 text-sm text-muted-foreground">Review individual specifications and confirm product availability, intended use and supporting documents.</p>
         <ProductGrid products={list} currency={cur} />
       </section>
-      <section className="border-y bg-muted"><div className="mx-auto max-w-5xl px-4 py-10"><h2 className="font-display text-2xl font-semibold">Product verification starts with documentation</h2><p className="mt-4 whitespace-pre-wrap leading-relaxed text-muted-foreground">{s?.quality_text || documentationOverview}</p><Button asChild variant="link" className="mt-3 h-auto whitespace-normal px-0 text-left"><Link to="/shop">Browse product specifications & available documents</Link></Button></div></section>
+      <section className="scroll-reveal border-y bg-muted"><div className="mx-auto max-w-5xl px-4 py-10"><h2 className="font-display text-2xl font-semibold">Product verification starts with documentation</h2><p className="mt-4 whitespace-pre-wrap leading-relaxed text-muted-foreground">{s?.quality_text || documentationOverview}</p><Button asChild variant="link" className="mt-3 h-auto whitespace-normal px-0 text-left"><Link to="/shop">Browse product specifications & available documents</Link></Button></div></section>
       <PeptideInformation />
       <FAQ />
       <SiteFooter />

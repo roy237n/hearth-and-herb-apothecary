@@ -41,14 +41,14 @@ export function SiteHeader() {
           </Link>
           <div className="hidden items-center justify-end gap-4 text-sm md:flex">
             {s?.public_contact_verified && s.phone && <a href={`https://wa.me/${s.phone.replace(/\D/g,"")}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 font-semibold"><Phone className="h-4 w-4" />WhatsApp {s.phone}</a>}
-            <Link to="/admin" aria-label="Staff login" className="text-muted-foreground hover:text-foreground"><User className="h-5 w-5" /></Link>
+            <Link to="/admin" aria-label="Staff login" className="flex items-center gap-1.5 rounded-sm px-2 py-1 text-xs font-semibold text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"><User className="h-4 w-4" /><span className="hidden lg:inline">Staff login</span></Link>
           </div>
         </div>
       </div>
       <div className="sticky top-0 z-30 bg-primary text-primary-foreground shadow">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-4 px-4 py-2">
           <div className="relative hidden md:block">
-            <Button variant="ghost" onClick={() => setOpen(!open)} className="flex items-center gap-1 py-2 font-display text-sm font-semibold">
+            <Button variant="ghost" onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Browse all categories" className="flex items-center gap-1 py-2 font-display text-sm font-semibold">
               All Categories <ChevronDown className="h-4 w-4" />
             </Button>
             {open && (
@@ -68,7 +68,7 @@ export function SiteHeader() {
             onSubmit={(e) => { e.preventDefault(); nav({ to: "/shop", search: { q } }); }}
             className="order-last flex w-full min-w-0 items-center sm:order-none sm:ml-auto sm:w-auto sm:flex-1 rounded-sm bg-background md:max-w-xs"
           >
-            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search for products" className="w-full bg-transparent px-3 py-2 text-sm text-foreground outline-none" />
+            <input value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search products" placeholder="Search for products" className="w-full bg-transparent px-3 py-2 text-sm text-foreground outline-none" />
             <Button type="submit" variant="ghost" size="icon" aria-label="Search products" className="text-muted-foreground"><Search className="h-4 w-4" /></Button>
           </form>
           <Link to="/checkout" aria-label="View cart and place an order" className="relative ml-auto p-2 sm:ml-0">
@@ -107,8 +107,8 @@ export function SiteFooter() {
           <div className="text-sm opacity-90">
             <p className="font-display font-semibold">Contact</p>
             {s?.public_contact_verified && <><a className="mt-2 block" href={`https://wa.me/${(s.phone ?? "").replace(/\D/g,"")}`} target="_blank" rel="noopener noreferrer">WhatsApp: {s.phone}</a><a className="block break-all" href={`mailto:${s.email}`}>{s.email}</a></>}
-            <Link to="/services-contact" className="mt-2 block underline">Send an enquiry</Link>
-            <Link to="/admin" className="mt-4 inline-block text-xs underline opacity-70">Staff login</Link>
+            <Link to="/services-contact" className="mt-3 flex w-fit items-center gap-2 font-medium underline underline-offset-4"><MessageCircle className="h-4 w-4" />Contact & support</Link>
+            <Link to="/admin" className="mt-4 flex w-fit items-center gap-1.5 text-xs underline underline-offset-4 opacity-70 transition-opacity hover:opacity-100"><User className="h-3.5 w-3.5" />Staff login</Link>
           </div>
         </div>
         <div className="mx-auto flex max-w-7xl flex-wrap justify-center gap-x-6 gap-y-2 border-t border-deep-foreground/10 px-4 pt-6 text-xs opacity-80">
